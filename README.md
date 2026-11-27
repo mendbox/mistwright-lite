@@ -35,7 +35,7 @@ Mistwright Lite is a free, open-source Blender add-on that puts volumetric fog a
 ### EEVEE and Cycles from one material
 
 ![Blender fog that looks the same in EEVEE and Cycles](docs/media/mistwright-eevee_cycles.webp)
-*One fog node tree drives both engines; switch the engine and the fog keeps its look. Measured with Lite on black surfaces (fog only), Blender 4.2, 4.5 and 5.2: EEVEE / Cycles brightness 0.89 to 0.98, correlation 0.99. (Cycles adds bounce light on the walls; EEVEE has none.)*
+*One fog node tree drives both engines; switch the engine and the fog keeps its look. Measured with Lite on black surfaces (fog only), Blender 4.2, 4.5 and 5.2, Apple Silicon and Intel Mac: EEVEE / Cycles brightness 0.89 to 1.03, correlation 0.99. (Cycles adds bounce light on the walls; EEVEE has none.)*
 
 ### Remove Fog puts everything back
 
@@ -109,7 +109,7 @@ Lite and the full Mistwright can be installed at the same time: each has its own
 
 ## Platforms
 
-Blender 4.2 and newer (4.2 LTS, 4.5 LTS, 5.x) on Windows, macOS (Apple Silicon and Intel) and Linux. Pure Python, no compiled parts, no internet. Lite 1.0.0 was tested on Blender 4.2, 4.5 and 5.2 on macOS (Apple Silicon); the full version, which has the same fog code, was tested on an Intel Mac and on Windows x64 as well.
+Blender 4.2 and newer (4.2 LTS, 4.5 LTS, 5.x) on Windows, macOS (Apple Silicon and Intel) and Linux. Pure Python, no compiled parts, no internet. Lite 1.0.0 was tested on Blender 4.2, 4.5 and 5.2 on macOS (Apple Silicon), on Blender 4.2 and 4.5 on an Intel Mac, and on Blender 4.2, 4.5 and 5.2 on Windows x64 (there with Cycles renders: the test machine has no graphics card for EEVEE).
 
 ## Honest limits
 

@@ -11,9 +11,10 @@ Nothing here is published yet. Every store needs Pavel's explicit yes.
   https://mendbox.itch.io/mistwright . Blendkit: no links to other stores in the text, say "the full Mistwright on
   Blendkit". Other live pages of the full version: Etsy https://www.etsy.com/listing/4626709045 , site
   https://mendbox.gumroad.com/l/mistwright .
-- Platform line: **Blender 4.2+, Windows, macOS (Apple Silicon and Intel), Linux.** Lite 1.0.0 was tested on Blender
-  4.2, 4.5 and 5.2 on macOS (Apple Silicon); the full version, with the same fog code, also on an Intel Mac and on
-  Windows x64. Do not write "tested on Windows" for Lite itself.
+- Platform line: **Blender 4.2+, Windows, macOS (Apple Silicon and Intel), Linux. Tested on Intel Mac and Windows x64.**
+  Lite 1.0.0 test record (2026-11-27, tests/test_lite.py with the full 0.1.3 installed next to it): Apple Silicon
+  5.2.2 / 4.2.23 / 4.5.14 130/130 each; Intel Mac (Radeon, real no-volume-shadows path) 4.2.23 / 4.5.14 130/130 each;
+  Windows x64 VM without a GPU (MW_LITE_ENGINES=cycles) 4.2.23 / 4.5.14 / 5.2.2 116/116 each. Linux not run.
 - Only measured numbers (tests/out/run/*.log NUMBERS lines; the Draft / Final numbers are the full version's, from
   `../mistwright/LISTING.md`, and are always labelled "full version").
 - Every feature paragraph has its GIF right under it. Paid features are in their own block with "(full version)" in
@@ -90,7 +91,7 @@ Fog in Blender usually means: add a cube, scale it by hand around the shot, buil
 
 *The animations show the panel of the full version. The Lite panel has the same two buttons and fewer settings.*
 
-**Blender 4.2+, Windows, macOS (Apple Silicon and Intel), Linux.** Pure Python, no account, no internet. GPL-3.0-or-later: free for personal and commercial work.
+**Blender 4.2+, Windows, macOS (Apple Silicon and Intel), Linux.** Tested on Intel Mac and Windows x64. Pure Python, no account, no internet. GPL-3.0-or-later: free for personal and commercial work.
 
 ### What you get in Lite
 
@@ -102,7 +103,7 @@ Fog in Blender usually means: add a cube, scale it by hand around the shot, buil
 
 **Density and Color, live.** Two sliders for the fog. The Rendered viewport follows while you drag.
 
-**EEVEE and Cycles from one material.** One fog node tree drives both engines. Measured with Lite on black surfaces (fog only), Blender 4.2, 4.5 and 5.2: EEVEE / Cycles brightness 0.89 to 0.98, correlation 0.99. Switch the engine and the fog keeps its look. (Cycles adds bounce light on the walls; EEVEE has none.)
+**EEVEE and Cycles from one material.** One fog node tree drives both engines. Measured with Lite on black surfaces (fog only), Blender 4.2, 4.5 and 5.2, Apple Silicon and Intel Mac: EEVEE / Cycles brightness 0.89 to 1.03, correlation 0.99. Switch the engine and the fog keeps its look. (Cycles adds bounce light on the walls; EEVEE has none.)
 
 [GIF: eevee_cycles]
 
