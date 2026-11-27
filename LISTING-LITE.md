@@ -1,7 +1,7 @@
 # Mistwright Lite - store listings (GitHub, Blendkit free, itch.io free, Gumroad $0)
 
 Version 1.0.0, zip `dist/mistwright-lite-1.0.0.zip` (build: `python3 tools/build_lite.py && ./build.sh`).
-Nothing here is published yet. Every store needs Pavel's explicit yes.
+Published 2026-11-27 on GitHub, Blendkit (in validation), itch.io and Gumroad: see "Status per store".
 
 ## Rules for every text here
 
@@ -199,4 +199,24 @@ Support: support@mendboxstudio.com . Made by Mendbox Studio.
 
 ## Status per store
 
-Nothing published (kit built 2026-11-27, local files only, repository has no remote).
+Published 2026-11-27 (Pavel: "Да, выкладывай Лайт"), zip dist/mistwright-lite-1.0.0.zip sha256 cee36632...a407 everywhere.
+
+- **GitHub**: https://github.com/mendbox/mistwright-lite (public, branch main, 20 topics, homepage
+  https://mendboxstudio.com/addons/mistwright). Release v1.0.0 with the zip:
+  https://github.com/mendbox/mistwright-lite/releases/tag/v1.0.0 (download hash checked). README images render.
+  Social preview image NOT set (GitHub UI only: Settings > Social preview > cover_1280x720.jpg).
+- **Blendkit**: SUBMITTED, status "uploaded" (awaiting validation). Asset c6494aff-2824-4c4a-93eb-9347c00cfc47 (id 278016),
+  edit https://www.blendkit.com/creators/addons/update/c6494aff-2824-4c4a-93eb-9347c00cfc47/ , page after validation
+  https://www.blendkit.com/asset-gallery-detail/c6494aff-2824-4c4a-93eb-9347c00cfc47/ . Free, category Render, 10 tags
+  (Lighting, Render, fog, volumetric, godrays, atmosphere, mist, eevee, cycles, free), thumbnail cover_square_1024.
+  45 blocks via /api/v1/page-blocks/: YouTube trailer, heading + intro + Lite panel image, per Lite feature heading/text
+  (+ GIF: fog_to_camera, eevee_cycles, remove_fog), "Lite vs full version" list, 6 "(full version)" sections each with
+  its GIF, How to use, Honest limits, FAQ, "Get the full Mistwright" (no outside links: "here on Blendkit").
+- **itch.io**: PUBLIC https://mendbox.itch.io/mistwright-lite (edit https://itch.io/game/edit/5458679). No payments,
+  Tool, noun add-on, file "Mistwright Lite 1.0.0 (Blender extension, install from disk)" Win/macOS/Linux, not hidden,
+  cover cover_itch_630x500, 11 screenshots (cover_1280x720, 9 GIFs, Lite panel), trailer, 10 tags, brand theme,
+  full-version links -> https://mendbox.itch.io/mistwright . Logged-out page shows the download button and Platforms row.
+- **Gumroad**: LIVE https://mendbox.gumroad.com/l/mistwright-lite (product id dibhoy), USD, $0 (Gumroad forces "$0+"
+  pay-what-you-want at $0, same as the other Lites), 8 covers (cover_1280x720, trailer_final.mp4, fog_to_camera,
+  eevee_cycles, remove_fog, draft_vs_final, presets, fog_beam), thumbnail cover_square_1024, description = master with
+  9 inline GIFs, Content = zip + install steps + full-version link, category 3D > 3D Assets > Blender, 10 tags.
