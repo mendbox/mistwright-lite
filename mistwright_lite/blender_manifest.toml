@@ -1,0 +1,12 @@
+schema_version = "1.0.0"
+id = "mistwright_lite"
+version = "1.0.0"
+name = "Mistwright Lite - Volumetric Fog & God Rays (Free)"
+tagline = "One-click fog fitted to your camera, EEVEE and Cycles"
+maintainer = "Mendbox Studio <support@mendboxstudio.com>"
+type = "add-on"
+website = "https://github.com/mendbox/mistwright-lite"
+tags = ["Lighting", "Render"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Mendbox Studio"]
