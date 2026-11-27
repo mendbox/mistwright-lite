@@ -39,8 +39,7 @@ LITE_ID = "mistwright_lite"
 LITE_NAME = "Mistwright Lite - Volumetric Fog & God Rays (Free)"
 LITE_TAGLINE = "One-click fog fitted to your camera, EEVEE and Cycles"
 VERSION = "1.0.0"
-# the Gumroad page of the full version is not live yet (mistwright/LISTING.md "Status per store"): the site page
-FULL_URL = "https://mendboxstudio.com/addons/mistwright"
+FULL_URL = "https://mendbox.gumroad.com/l/mistwright"   # the full version (live since 2026-11-27)
 SITE = "https://github.com/mendbox/mistwright-lite"
 PKG = os.path.join(OUT, LITE_ID)
 LITE_PRESETS = ("MORNING_MIST", "GOD_RAYS")

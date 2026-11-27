@@ -10,7 +10,7 @@ from bpy.types import Panel
 from . import core
 
 ADDON_NAME = "Mistwright Lite"  # the name of the sidebar tab; the store name is in the manifest
-FULL_URL = "https://mendboxstudio.com/addons/mistwright"
+FULL_URL = "https://mendbox.gumroad.com/l/mistwright"
 # what the full version adds, cut into lines that fit the sidebar
 FULL_LINES = ("Full version: Draft/Final speed", "switch, 10 presets, fog beams,", "god-ray aim. Mendbox Studio")
 NO_SELF_SHADOW = "No fog self-shadow on Intel Macs"

@@ -6,10 +6,11 @@ Nothing here is published yet. Every store needs Pavel's explicit yes.
 ## Rules for every text here
 
 - Display name is "Mistwright Lite - keyword phrase", never the bare brand.
-- Full-version link, top and bottom of every page: **https://mendboxstudio.com/addons/mistwright** (the Gumroad page of
-  the full version is not live yet, see `../mistwright/LISTING.md` "Status per store"; when it is, the Gumroad link goes
-  first on GitHub, Gumroad and itch, and `FULL_URL` in `tools/build_lite.py` changes with the next Lite version).
-  Blendkit: no links to other stores in the text, say "the full Mistwright on Blendkit".
+- Full-version link, top and bottom of every page: **https://mendbox.gumroad.com/l/mistwright** on GitHub and Gumroad
+  (also the button in the add-on, `FULL_URL` in `tools/build_lite.py`). itch.io: link the itch page of the full version,
+  https://mendbox.itch.io/mistwright . Blendkit: no links to other stores in the text, say "the full Mistwright on
+  Blendkit". Other live pages of the full version: Etsy https://www.etsy.com/listing/4626709045 , site
+  https://mendbox.gumroad.com/l/mistwright .
 - Platform line: **Blender 4.2+, Windows, macOS (Apple Silicon and Intel), Linux.** Lite 1.0.0 was tested on Blender
   4.2, 4.5 and 5.2 on macOS (Apple Silicon); the full version, with the same fog code, also on an Intel Mac and on
   Windows x64. Do not write "tested on Windows" for Lite itself.
@@ -79,7 +80,7 @@ Short description (itch short text, Gumroad summary, Blendkit first line):
 
 ### Free volumetric fog and god rays in one click, fitted to your camera
 
-**Want the Draft/Final speed switch, 10 presets, fog beams and god-ray aim? Get the full Mistwright: https://mendboxstudio.com/addons/mistwright**
+**Want the Draft/Final speed switch, 10 presets, fog beams and god-ray aim? Get the full Mistwright: https://mendbox.gumroad.com/l/mistwright**
 
 Fog in Blender usually means: add a cube, scale it by hand around the shot, build a volume shader, then fix the render settings. And after every camera move you scale the cube again.
 
@@ -113,7 +114,7 @@ Fog in Blender usually means: add a cube, scale it by hand around the shot, buil
 
 ### Only in the full version (paid)
 
-The features below are **not in Lite**. They are in the full Mistwright: https://mendboxstudio.com/addons/mistwright
+The features below are **not in Lite**. They are in the full Mistwright: https://mendbox.gumroad.com/l/mistwright
 
 **Draft / Final speed switch (full version).** One switch sets the fog quality for both engines. Draft is for working, Final for the last render, and Draft already looks the same (pixel correlation 0.998 in EEVEE, 0.999 in Cycles). Measured with F12: EEVEE Draft 25x to 45x faster than Final, Cycles 6x to 12x. Lite has one fixed setting between the two.
 
@@ -171,14 +172,14 @@ Lite and the full Mistwright can be installed at the same time: each has its own
 
 Support: support@mendboxstudio.com . Made by Mendbox Studio.
 
-**Draft/Final speed switch, 10 presets, fog beams, god-ray aim: get the full Mistwright → https://mendboxstudio.com/addons/mistwright**
+**Draft/Final speed switch, 10 presets, fog beams, god-ray aim: get the full Mistwright → https://mendbox.gumroad.com/l/mistwright**
 
 ---
 
 ## Per-store notes
 
 - **GitHub** (`mendbox/mistwright-lite`, public). README.md is the page. Description and 20 topics above, homepage =
-  the full-version link. Release `v1.0.0` with `mistwright-lite-1.0.0.zip` attached; release notes: "First release.
+  the Gumroad link. Release `v1.0.0` with `mistwright-lite-1.0.0.zip` attached; release notes: "First release.
   Fog to Camera, Fog to Scene, 2 presets (Morning Mist, God Rays), Density and Color, automatic sun, Remove Fog with
   render settings restored. Blender 4.2+. Full version: <link>". Social preview: `cover_1280x720.jpg`.
   Before any push: `gh auth switch -u dynamic-flower`.
@@ -187,7 +188,7 @@ Support: support@mendboxstudio.com . Made by Mendbox Studio.
   ("the full Mistwright on Blendkit" once the paid one is listed there), Images block = the 9 GIFs in the order of the
   master, YouTube block = the trailer, captioned "Trailer of the full version".
 - **itch.io (free).** Tools / Downloadable / Released, price $0 with donations off ("No payments"), file labelled
-  "Mistwright Lite 1.0.0 (Blender extension, install from disk)", Windows/macOS/Linux ticked, cover
+  "Mistwright Lite 1.0.0 (Blender extension, install from disk)", Windows/macOS/Linux ticked, every full-version link = https://mendbox.itch.io/mistwright , cover
   `cover_itch_630x500.jpg`, screenshots = the 9 GIFs (all under 5 MB), trailer link. Add it to the free Lites
   collection next to the other 8.
 - **Gumroad ($0).** Name-your-price off, price $0 ("0+" is not wanted: no pay-what-you-want). Rich text = the master

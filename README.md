@@ -12,7 +12,7 @@ Mistwright Lite is a free, open-source Blender add-on that puts volumetric fog a
 
 [Download the latest release](https://github.com/mendbox/mistwright-lite/releases/latest)
 
-**Get the full Mistwright: Draft/Final speed switch (Draft renders up to 45x faster in EEVEE), 10 presets, fog beams, god-ray aim through a window, wind animation and every look slider → [mendboxstudio.com/addons/mistwright](https://mendboxstudio.com/addons/mistwright)**
+**Get the full Mistwright: Draft/Final speed switch (Draft renders up to 45x faster in EEVEE), 10 presets, fog beams, god-ray aim through a window, wind animation and every look slider → [Gumroad](https://mendbox.gumroad.com/l/mistwright)**
 
 ## What Lite does
 
@@ -62,7 +62,7 @@ Mistwright Lite is a free, open-source Blender add-on that puts volumetric fog a
 
 ## Only in the full version
 
-Everything below is **paid**: it is in [the full Mistwright](https://mendboxstudio.com/addons/mistwright), not in Lite.
+Everything below is **paid**: it is in [the full Mistwright](https://mendbox.gumroad.com/l/mistwright), not in Lite.
 
 ### Draft / Final speed switch (full version)
 
@@ -94,7 +94,7 @@ Everything below is **paid**: it is in [the full Mistwright](https://mendboxstud
 ![Forest light shafts in Blender with tuned fog (full version)](docs/media/mistwright-forest.webp)
 *Light Glow, Floor Height, Height Falloff (fog that hugs the ground), Noise Amount, Size and Contrast, Edge Fade. In Lite the preset sets them.*
 
-**→ [Get the full Mistwright](https://mendboxstudio.com/addons/mistwright)**
+**→ [Get the full Mistwright](https://mendbox.gumroad.com/l/mistwright)**
 
 ## Install (Blender 4.2 and newer)
 
@@ -139,4 +139,4 @@ The package `mistwright_lite/` is generated from the full version's source by `t
 
 GPL-3.0-or-later, see [LICENSE](LICENSE). Made by Mendbox Studio. Support: support@mendboxstudio.com
 
-**Want Draft/Final, 10 presets, fog beams and god-ray aim? → [Get the full Mistwright](https://mendboxstudio.com/addons/mistwright)**
+**Want Draft/Final, 10 presets, fog beams and god-ray aim? → [Get the full Mistwright](https://mendbox.gumroad.com/l/mistwright)**

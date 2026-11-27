@@ -29,11 +29,15 @@ OUT = sys.argv[sys.argv.index("--") + 1]
 os.makedirs(OUT, exist_ok=True)
 MOD = "bl_ext.user_default.mistwright_lite"
 PAID = "bl_ext.user_default.mistwright"
-FULL_URL = "https://mendboxstudio.com/addons/mistwright"
+FULL_URL = "https://mendbox.gumroad.com/l/mistwright"
 FULL_LINE = "Full version: Draft/Final speed switch, 10 presets, fog beams, god-ray aim. Mendbox Studio"
 VERSION = "%d.%d.%d" % bpy.app.version
 SMALL = (240, 135)
 PARITY_MAX = 1.15
+# MW_LITE_ENGINES=cycles: a machine without a GPU (EEVEE cannot start there): the EEVEE renders and the checks
+# that compare EEVEE with Cycles are left out, everything else runs.
+ENGINES = tuple(os.environ.get("MW_LITE_ENGINES", "eevee,cycles").split(","))
+EEVEE = "eevee" in ENGINES
 results = []
 
 
@@ -383,7 +387,7 @@ def t_presets():
         s.sun_azimuth, s.sun_elevation = test_sun["azimuth"], test_sun["elevation"]
         props.sync_sun(scene, target=test_sun["target"])
         diffs, lum = {}, {}
-        for tag in ("eevee", "cycles"):
+        for tag in ENGINES:
             lum[tag], _ = render_engine(scene, tag, f"preset_{pid}")
             fog.hide_render = True
             bare, _ = render_engine(scene, tag, f"preset_{pid}_bare")
@@ -391,9 +395,9 @@ def t_presets():
             diffs[tag] = float(np.abs(lum[tag] - bare).mean()) / max(float(bare.mean()), float(lum[tag].mean()), 1e-6)
             check(f"preset {pid}: {tag} render is finite and not black", bool(np.isfinite(lum[tag]).all())
                   and float(lum[tag].mean()) > 1e-4, float(lum[tag].mean()))
-        numbers(f"preset {pid} ({kind}): fog changes the image by eevee {diffs['eevee'] * 100:.1f} %, "
-                f"cycles {diffs['cycles'] * 100:.1f} % of its mean")
-        check(f"preset {pid}: the fog shows in both engines", min(diffs.values()) > 0.005, diffs)
+        numbers(f"preset {pid} ({kind}): fog changes the image by " + ", ".join(
+            f"{tag} {diffs[tag] * 100:.1f} %" for tag in ENGINES) + " of its mean")
+        check(f"preset {pid}: the fog shows in {' and '.join(ENGINES)}", min(diffs.values()) > 0.005, diffs)
     # picking another preset with fog in the scene updates the fog and our sun, live
     scene = bpy.context.scene
     s = settings()
@@ -444,10 +448,10 @@ def t_sliders():
     s = settings()
     s.sun_azimuth, s.sun_elevation = scenes.ROOM_SUN["azimuth"], scenes.ROOM_SUN["elevation"]
     props.sync_sun(scene, target=scenes.ROOM_SUN["target"])
-    thin, _ = render_engine(scene, "eevee", "density_thin")
+    thin, _ = render_engine(scene, ENGINES[0], "density_thin")
     s.density = 0.2
-    thick, _ = render_engine(scene, "eevee", "density_thick")
-    numbers(f"sliders: Density 0.05 -> 0.2 makes the fog {thick.sum() / max(thin.sum(), 1e-9):.2f}x brighter in EEVEE")
+    thick, _ = render_engine(scene, ENGINES[0], "density_thick")
+    numbers(f"sliders: Density 0.05 -> 0.2 makes the fog {thick.sum() / max(thin.sum(), 1e-9):.2f}x brighter in {ENGINES[0]}")
     # not 4x: thick fog also dims the sun shaft on its way through
     check("sliders: more Density, more fog in the render", thick.sum() > thin.sum() * 1.1, (thin.sum(), thick.sum()))
 
@@ -455,6 +459,9 @@ def t_sliders():
 def t_parity():
     """Fog alone (black surfaces, black sky, one sun): the same picture and the same brightness in both
     engines at the fixed quality of Lite."""
+    if not EEVEE:
+        numbers("parity: SKIPPED (no EEVEE on this machine)")
+        return
     c = core()
     props = sys.modules[MOD + ".props"]
     for name, kind, pid in (("room God Rays", "room", "GOD_RAYS"), ("street Morning Mist", "street", "MORNING_MIST"),
@@ -546,12 +553,19 @@ def t_quality():
         props.sync_sun(scene, target=scenes.ROOM_SUN["target"])
         fog = c.find_fog(scene)
         fog.hide_render = True
-        bare, _ = render_engine(scene, "eevee", "intel_bare")
+        bare, _ = render_engine(scene, ENGINES[0], "intel_bare")
         fog.hide_render = False
-        off, _ = render_engine(scene, "eevee", "intel_shadows_off")
+        off = render_engine(scene, "eevee", "intel_shadows_off")[0] if EEVEE else None
         cyc, _ = render_engine(scene, "cycles", "intel_cycles")
     finally:
         c.volume_shadows_work = real
+    check("Intel Mac path: Cycles renders the fog", bool(np.isfinite(cyc).all())
+          and float(np.abs(cyc - bare).mean() / max(bare.mean(), 1e-6)) > 0.02)
+    if not EEVEE:
+        numbers("Intel Mac path: EEVEE renders SKIPPED (no EEVEE on this machine)")
+        check("quality: Remove Fog puts every render setting back", bpy.ops.mistwright_lite.remove() == {"FINISHED"}
+              and c.snapshot_render(scene) == before and not settings().saved_render)
+        return
     add_fog("CAMERA")
     on, _ = render_engine(scene, "eevee", "intel_shadows_on")
     seen = {"off": float(np.abs(off - bare).mean() / bare.mean()), "on": float(np.abs(on - bare).mean() / bare.mean())}
@@ -562,8 +576,6 @@ def t_quality():
     check("Intel Mac path: the fog is visible in EEVEE without volume shadows", seen["off"] > 0.02, seen)
     check("Intel Mac path: same picture with and without volume shadows", cmp["corr"] > 0.99
           and 0.95 <= cmp["ratio"] <= 1.05, cmp)
-    check("Intel Mac path: Cycles renders the fog too", bool(np.isfinite(cyc).all())
-          and float(np.abs(cyc - bare).mean() / max(bare.mean(), 1e-6)) > 0.02)
     check("quality: Remove Fog puts every render setting back", bpy.ops.mistwright_lite.remove() == {"FINISHED"}
           and c.snapshot_render(scene) == before and not settings().saved_render,
           {k: (v, before[k]) for k, v in c.snapshot_render(scene).items() if before[k] != v})
@@ -772,7 +784,7 @@ def t_coexist():
     pd = pc.get_params(pc.fog_material(pfog))["density"] / pfog["mw_density_scale"]
     ld = c.get_params(c.fog_material(lfog))["density"] / lfog["mw_density_scale"]
     check("coexist: each Density slider drives only its own fog", abs(pd - 0.4) < 1e-5 and abs(ld - 0.02) < 1e-5, (pd, ld))
-    for tag in ("eevee", "cycles"):
+    for tag in ENGINES:
         lum, _ = render_engine(scene, tag, "coexist_both")
         check(f"coexist: the scene with both fogs renders in {tag}", bool(np.isfinite(lum).all()) and float(lum.mean()) > 1e-4)
     # Lite removed: the full version's fog, sun, beam tools and render state stay
