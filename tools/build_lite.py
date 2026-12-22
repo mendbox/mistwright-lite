@@ -38,7 +38,7 @@ PAID_REF = sys.argv[1] if len(sys.argv) > 1 else "54a1c88"   # Mistwright 0.1.3
 LITE_ID = "mistwright_lite"
 LITE_NAME = "Mistwright Lite - Volumetric Fog & God Rays (Free)"
 LITE_TAGLINE = "One-click fog fitted to your camera, EEVEE and Cycles"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 FULL_URL = "https://mendbox.gumroad.com/l/mistwright"   # the full version (live since 2026-11-27)
 SITE = "https://github.com/mendbox/mistwright-lite"
 PKG = os.path.join(OUT, LITE_ID)
@@ -192,7 +192,7 @@ def main():
     shutil.rmtree(PKG, ignore_errors=True)  # only now: a patch that no longer fits has stopped the script above
     for name, text in generated.items():
         write(os.path.join(PKG, name), text)
-    for name in ("__init__.py", "props.py", "ops.py", "ui.py"):
+    for name in ("__init__.py", "props.py", "ops.py", "ui.py", "feedback.py"):
         with open(os.path.join(HERE, "lite_src", name)) as f:
             text = f.read()
         assert text.startswith(HEADER)

@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "mistwright_lite"
-version = "1.0.0"
+version = "1.0.1"
 name = "Mistwright Lite - Volumetric Fog & God Rays (Free)"
 tagline = "One-click fog fitted to your camera, EEVEE and Cycles"
 maintainer = "Mendbox Studio <support@mendboxstudio.com>"

@@ -204,13 +204,13 @@ def t_install():
     check("install: Lite is on after a plain start (installed and enabled)", lite_at_start)
     with open(os.path.join(os.path.dirname(lite().__file__), "blender_manifest.toml"), "rb") as f:
         man = tomllib.load(f)
-    check("manifest: id mistwright_lite, version 1.0.0, GPL-3.0-or-later, from Blender 4.2, no upper limit",
-          man["id"] == "mistwright_lite" and man["version"] == "1.0.0" and man["license"] == ["SPDX:GPL-3.0-or-later"]
+    check("manifest: id mistwright_lite, version 1.0.1, GPL-3.0-or-later, from Blender 4.2, no upper limit",
+          man["id"] == "mistwright_lite" and man["version"] == "1.0.1" and man["license"] == ["SPDX:GPL-3.0-or-later"]
           and man["blender_version_min"] == "4.2.0" and "blender_version_max" not in man, man)
     check("manifest: the name says Lite and Free", "Lite" in man["name"] and "Free" in man["name"], man["name"])
     files = sorted(n for n in os.listdir(os.path.dirname(lite().__file__)) if not n.startswith("__pycache__"))
     check("package: no beam module, only the Lite files",
-          files == ["LICENSE", "__init__.py", "blender_manifest.toml", "core.py", "ops.py", "presets.py", "props.py",
+          files == ["LICENSE", "__init__.py", "blender_manifest.toml", "core.py", "feedback.py", "ops.py", "presets.py", "props.py",
                     "ui.py"], files)
 
 
@@ -261,7 +261,8 @@ def t_scope():
     log = drawn(bpy.types.MISTWRIGHT_LITE_PT_main)
     check("panel: without fog it shows the preset, the two buttons and the full-version box",
           [e[1] for e in log if e[0] == "prop"] == ["preset"]
-          and [e[2] for e in log if e[0] == "operator"] == ["Fog to Camera", "Fog to Scene", "Get the full version"], log)
+          and [e[2] for e in log if e[0] == "operator"] == ["Fog to Camera", "Fog to Scene", "Get the full version",
+                                                              "Report a bug", "What's new"], log)
 
 
 # ---------------------------------------------------------------- fit

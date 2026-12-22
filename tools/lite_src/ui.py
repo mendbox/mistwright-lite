@@ -7,7 +7,7 @@ import tomllib
 import bpy
 from bpy.types import Panel
 
-from . import core
+from . import core, feedback
 
 ADDON_NAME = "Mistwright Lite"  # the name of the sidebar tab; the store name is in the manifest
 FULL_URL = "@FULL_URL@"
@@ -49,6 +49,7 @@ class MISTWRIGHT_LITE_PT_main(Panel):
     bl_region_type = "UI"
     bl_category = ADDON_NAME
 
+    @feedback.below
     def draw(self, context):
         scene = context.scene
         settings = scene.mistwright_lite
