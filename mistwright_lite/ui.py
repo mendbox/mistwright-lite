@@ -7,7 +7,7 @@ import tomllib
 import bpy
 from bpy.types import Panel
 
-from . import core, feedback
+from . import core, feedback, upsell
 
 ADDON_NAME = "Mistwright Lite"  # the name of the sidebar tab; the store name is in the manifest
 FULL_URL = "https://mendbox.gumroad.com/l/mistwright"
@@ -39,7 +39,9 @@ def draw_full_version(layout):
     col = box.column(align=True)
     for line in FULL_LINES:
         col.label(text=line)
-    box.operator("wm.url_open", text="Get the full version", icon="URL").url = FULL_URL
+    upsell.draw_locked(layout, "Locked", "LOCKED",
+                       ("10 Presets", "Fog Beams", "God-Ray Aim", "Draft / Final Switch"))
+    upsell.draw_full(layout)
 
 
 class MISTWRIGHT_LITE_PT_main(Panel):
@@ -100,6 +102,8 @@ def draw_add_menu(self, context):
 
 
 classes = (MISTWRIGHT_LITE_PT_main,)
+classes = upsell.classes + classes
+
 
 
 def register_menus():

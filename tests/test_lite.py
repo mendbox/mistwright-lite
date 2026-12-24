@@ -204,14 +204,14 @@ def t_install():
     check("install: Lite is on after a plain start (installed and enabled)", lite_at_start)
     with open(os.path.join(os.path.dirname(lite().__file__), "blender_manifest.toml"), "rb") as f:
         man = tomllib.load(f)
-    check("manifest: id mistwright_lite, version 1.0.1, GPL-3.0-or-later, from Blender 4.2, no upper limit",
-          man["id"] == "mistwright_lite" and man["version"] == "1.0.1" and man["license"] == ["SPDX:GPL-3.0-or-later"]
+    check("manifest: id mistwright_lite, version 1.0.2, GPL-3.0-or-later, from Blender 4.2, no upper limit",
+          man["id"] == "mistwright_lite" and man["version"] == "1.0.2" and man["license"] == ["SPDX:GPL-3.0-or-later"]
           and man["blender_version_min"] == "4.2.0" and "blender_version_max" not in man, man)
     check("manifest: the name says Lite and Free", "Lite" in man["name"] and "Free" in man["name"], man["name"])
     files = sorted(n for n in os.listdir(os.path.dirname(lite().__file__)) if not n.startswith("__pycache__"))
     check("package: no beam module, only the Lite files",
           files == ["LICENSE", "__init__.py", "blender_manifest.toml", "core.py", "feedback.py", "ops.py", "presets.py", "props.py",
-                    "ui.py"], files)
+                    "ui.py", "upsell.py"], files)
 
 
 def t_scope():
@@ -251,8 +251,8 @@ def t_scope():
     check("panel: the full-version line, word for word", " ".join(ui.FULL_LINES) == FULL_LINE
           and all(line in labels for line in ui.FULL_LINES), labels)
     check("panel: every text line fits the sidebar (34 characters)", all(len(t) <= 34 for t in labels), labels)
-    check("panel: the button opens the page of the full version", ("url", FULL_URL) in log
-          and ("operator", "wm.url_open", "Get the full version") in log, log)
+    check("panel: the button opens the page of the full version", any(e[0] == "operator" and e[1] == "mistwrightlite.full_only" and e[2].startswith("Full version") for e in log)
+          and ("url", FULL_URL) not in log, log)
     check("panel: with fog it shows Density, Color and the sun direction, nothing else",
           props_drawn == ["preset", "density", "color", "sun_azimuth", "sun_elevation"], props_drawn)
     check("panel: the fixed quality is named", "Render quality: Standard" in labels and
@@ -261,7 +261,7 @@ def t_scope():
     log = drawn(bpy.types.MISTWRIGHT_LITE_PT_main)
     check("panel: without fog it shows the preset, the two buttons and the full-version box",
           [e[1] for e in log if e[0] == "prop"] == ["preset"]
-          and [e[2] for e in log if e[0] == "operator"] == ["Fog to Camera", "Fog to Scene", "Get the full version",
+          and [e[2] for e in log if e[0] == "operator"] == ["Fog to Camera", "Fog to Scene", "10 Presets", "Fog Beams", "God-Ray Aim", "Draft / Final Switch", "Full version: 50% off",
                                                               "Report a bug", "What's new"], log)
 
 
