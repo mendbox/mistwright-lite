@@ -1,0 +1,9 @@
+dist/
+__pycache__/
+*.blend1
+tests/out/
+tests/profiles/
+gui-test/shots/
+gui-test/*.log
+gui-test/*.blend
+.DS_Store
